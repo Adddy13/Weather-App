@@ -1,14 +1,15 @@
 export default async function handler(req, res) {
-  const city = req.query.city;
+  const { city, lat, lon } = req.query;
 
-  if (!city) {
-    return res.status(400).json({ error: "City is required" });
+  if (!city && (!lat || !lon)) {
+    return res.status(400).json({ error: "City or coordinates are required" });
   }
 
   const API_KEY = process.env.OPENWEATHER_API_KEY;
-  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
-    city
-  )}&appid=${API_KEY}&units=metric`;
+  const base = "https://api.openweathermap.org/data/2.5/weather";
+  const url = city
+    ? `${base}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+    : `${base}?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
 
   try {
     const response = await fetch(url);

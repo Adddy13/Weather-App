@@ -1,27 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skylight — Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Weather App</h1>
-        <div class="search">
-            <input type="text" id="cityInput" placeholder="Enter city name...">
-            <button onclick="getWeather()">Search</button>
-        </div>
-        <div id="weatherCard" class="weather-card hidden">
-            <h2 id="cityName"></h2>
-            <p id="temperature"></p>
-            <p id="description"></p>
-            <p id="humidity"></p>
-            <p id="wind"></p>
-        </div>
-        <p id="errorMsg" class="error hidden"></p>
+<div id="bgLayer" class="bg-layer"></div>
+
+<main class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">☀︎</span>
+      <span class="brand-name">Skylight</span>
     </div>
-    <script src="script.js"></script>
+    <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle dark mode">
+      <span id="themeIcon">🌙</span>
+    </button>
+  </header>
+
+  <section class="search-zone">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <input id="cityInput" type="text" placeholder="Search a city…" autocomplete="off">
+        <div id="historyDropdown" class="history-dropdown hidden"></div>
+      </div>
+      <button id="searchBtn" class="primary-btn">Search</button>
+      <button id="locBtn" class="icon-btn" title="Use current location" aria-label="Use current location">📍</button>
+    </div>
+    <p id="errorMsg" class="error hidden"></p>
+  </section>
+
+  <section id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>Fetching the sky…</p>
+  </section>
+
+  <section id="weatherCard" class="weather-card hidden">
+    <div class="current-top">
+      <div class="current-loc">
+        <h1 id="cityName"></h1>
+        <p id="dateTime"></p>
+      </div>
+      <img id="weatherIcon" class="weather-icon" alt="" />
+    </div>
+
+    <div class="current-temp-row">
+      <span id="temperature" class="temp-big"></span>
+      <div class="current-desc">
+        <p id="description" class="desc-text"></p>
+        <p id="feelsLike" class="feels-text"></p>
+      </div>
+    </div>
+
+    <p id="weatherTip" class="weather-tip"></p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-label">Humidity</span>
+        <span id="humidity" class="stat-value"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Wind</span>
+        <span id="wind" class="stat-value"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pressure</span>
+        <span id="pressure" class="stat-value"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Visibility</span>
+        <span id="visibility" class="stat-value"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Sunrise</span>
+        <span id="sunrise" class="stat-value"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Sunset</span>
+        <span id="sunset" class="stat-value"></span>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-title">Hourly forecast</h2>
+      <div id="hourlyRow" class="hourly-row"></div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-title">5-day forecast</h2>
+      <div id="dailyRow" class="daily-row"></div>
+    </div>
+  </section>
+
+  <section id="emptyState" class="empty-state">
+    <p>Search a city or use your location to see the forecast.</p>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
